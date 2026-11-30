@@ -1,12 +1,11 @@
 # pstack skills
 
-These skills come from pstack by Lauren Tan (https://github.com/cursor/plugins/tree/main/pstack), as ported to DeepSeek Harness by dsh-pstack (https://github.com/l246804/dsh-pstack, commit baf832a). They are used here unchanged under the MIT License below:
+These skills come from pstack by Lauren Tan (https://github.com/cursor/plugins/tree/main/pstack), as ported to DeepSeek Harness by dsh-pstack (https://github.com/l246804/dsh-pstack, commit baf832a). They are adapted here for Claude Code (one paragraph and the skill paths) and used under the MIT License below:
 
 - create-verification-skill
 - maintain-verification-skill
 - principle-prove-it-works
 - show-me-your-work
-- docs/harness/dsh.md (the DeepSeek Harness adapter the skills read)
 
 ```
 MIT License
