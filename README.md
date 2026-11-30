@@ -15,4 +15,4 @@ A practice repository for a workshop on the agentic software lifecycle with Clau
 3. **Verify:** `npm run check`, `npm run build` and `npm run test:e2e` all pass.
 4. **Review:** open a pull request; a person approves before merge.
 
-`AGENTS.md` and `CLAUDE.md` hold the project rules. Skills are in `.claude/skills/`, subagents in `.claude/agents/` and hooks in `.claude/settings.json`. The earlier DeepSeek Harness version is kept in this branch's history and in `.agents/skills/`. All data is fictional.
+`AGENTS.md` and `CLAUDE.md` hold the project rules. Skills are in `.claude/skills/`, subagents in `.claude/agents/` and hooks in `.claude/settings.json`. All data is fictional.

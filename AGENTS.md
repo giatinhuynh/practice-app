@@ -23,7 +23,7 @@ Read `docs/product/feature-spec.md` (what to build, criteria AC-01 to AC-07), `d
 
 ## Skills
 
-Skills are in `.claude/skills/` (Claude Code). `.agents/skills/` holds copies for other agents. The main ones are `grill-me`, `to-spec`, `implement`, `tdd`, `pr`, `review-change` and `verify-ui`.
+Skills are in `.claude/skills/` (Claude Code). The main ones are `grill-me`, `to-spec`, `implement`, `tdd`, `pr`, `review-change` and `verify-ui`.
 
 ## Verify before you hand over
 
@@ -34,4 +34,4 @@ Prove every change by using the app the way a user would. Your own summary, or "
 - Stop any server you start. `npm run test:e2e` stops this app's own leftover test server on port 3100; `node scripts/free-port.mjs PORT` does it for another port.
 - Put the verification artifact in the pull request under "Verification evidence": what you proved, the evidence, and what you could not check.
 
-`create-verification-skill`, `maintain-verification-skill`, `principle-prove-it-works` and `show-me-your-work` come from pstack under the MIT License; see `.agents/PSTACK-LICENSE.md`.
+`create-verification-skill`, `maintain-verification-skill`, `principle-prove-it-works` and `show-me-your-work` come from pstack under the MIT License; see `.claude/PSTACK-LICENSE.md`.
