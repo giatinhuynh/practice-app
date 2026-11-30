@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 
-// Deterministic preToolUse gate: the same tool call always gets the same answer, in milliseconds.
+// Deterministic PreToolUse gate: the same tool call always gets the same answer, in milliseconds.
 // Visual baselines may change only in a separate, human-reviewed change (see tests.instructions.md),
 // so the agent is denied any attempt to rewrite them. Reading them stays allowed.
 const READ_ONLY_TOOLS = new Set(["view", "read", "grep", "glob"]);
@@ -37,7 +37,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ? { toolName: input.match(/"toolName"\s*:\s*"([^"]+)"/)?.[1] ?? "", toolArgs: input.slice(0, 1_048_576) }
     : JSON.parse(input || "{}");
   const result = check(payload);
-  // DeepSeek Harness's hooks bridge reads the decision from hookSpecificOutput.
+  // Claude Code reads the decision from hookSpecificOutput.
   const answer = result.permissionDecision ? { hookSpecificOutput: { hookEventName: "PreToolUse", ...result } } : {};
   process.stdout.write(JSON.stringify(answer) + "\n");
 }
