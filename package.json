@@ -13,7 +13,7 @@
     "lint": "eslint demo tests playwright.config.ts vitest.config.ts",
     "typecheck": "tsc --noEmit -p demo/tsconfig.json",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test tests/events.spec.ts --grep-invert @visual",
+    "test:e2e": "node scripts/free-port.mjs 3100 && playwright test tests/events.spec.ts --grep-invert @visual",
     "check": "npm run lint && npm run typecheck && npm run test:unit",
     "verify": "npm run check && npm run build && npm run test:e2e"
   },
