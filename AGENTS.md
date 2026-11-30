@@ -30,7 +30,8 @@ Skills are in `.claude/skills/` (Claude Code). `.agents/skills/` holds copies fo
 Prove every change by using the app the way a user would. Your own summary, or "it compiles", is not proof (`principle-prove-it-works`).
 
 - If `.claude/skills/` has no `verify-*` skill yet, verify with `npm run verify` and desktop and phone screenshots instead, and say in the artifact that a person should run `/create-verification-skill` once.
-- For every change, run the `verify-*` skill and keep a decision log with `show-me-your-work`.
+- For every change, run the `verify-*` skill if there is one. Keep a decision log with `show-me-your-work` only when you are asked to.
+- Stop any server you start. `npm run test:e2e` stops this app's own leftover test server on port 3100; `node scripts/free-port.mjs PORT` does it for another port.
 - Put the verification artifact in the pull request under "Verification evidence": what you proved, the evidence, and what you could not check.
 
 `create-verification-skill`, `maintain-verification-skill`, `principle-prove-it-works` and `show-me-your-work` come from pstack under the MIT License; see `.agents/PSTACK-LICENSE.md`.
