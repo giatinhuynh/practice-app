@@ -3,6 +3,48 @@ import { test, expect } from "./fixtures";
 
 test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
+// Counted by hand from the fixture, so the map is not checked against its own code.
+const regionHealth = [
+  { region: "Melbourne", status: "Offline", counts: ["2 healthy", "1 degraded", "1 offline"], name: "Melbourne: Offline. 2 healthy, 1 degraded, 1 offline" },
+  { region: "Geelong", status: "Offline", counts: ["2 healthy", "0 degraded", "1 offline"], name: "Geelong: Offline. 2 healthy, 0 degraded, 1 offline" },
+  { region: "Ballarat", status: "Degraded", counts: ["1 healthy", "1 degraded", "0 offline"], name: "Ballarat: Degraded. 1 healthy, 1 degraded, 0 offline" },
+  { region: "Bendigo", status: "Offline", counts: ["1 healthy", "1 degraded", "1 offline"], name: "Bendigo: Offline. 1 healthy, 1 degraded, 1 offline" },
+] as const;
+
+test("health map shows each region's status and counts above the event list", async ({ page }) => {
+  const map = page.getByRole("region", { name: "Network health map" });
+  const tiles = map.getByRole("group");
+  await expect(tiles).toHaveCount(regionHealth.length);
+  for (const [index, { region, status, counts, name }] of regionHealth.entries()) {
+    const tile = tiles.nth(index);
+    await expect(tile).toHaveAccessibleName(name);
+    await expect(tile.getByRole("heading", { name: region, exact: true })).toBeVisible();
+    await expect(tile.locator(".status-badge")).toHaveText(status);
+    await expect(tile.getByRole("listitem")).toHaveText([...counts]);
+    const icon = tile.locator(".status-badge svg");
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+  }
+  // The icons must differ by shape, so status survives without colour.
+  const shape = (index: number) => tiles.nth(index).locator(".status-badge svg").innerHTML();
+  expect(await shape(0)).not.toBe(await shape(2));
+  const mapBox = (await map.boundingBox())!;
+  const listBox = (await page.getByRole("region", { name: /^Network events/ }).boundingBox())!;
+  expect(mapBox.y + mapBox.height).toBeLessThanOrEqual(listBox.y);
+});
+
+test("health map stays the same under every status filter", async ({ page }) => {
+  const tiles = page.getByRole("region", { name: "Network health map" }).getByRole("group");
+  for (const filter of ["Healthy", "Degraded", "Offline", "All"]) {
+    await page.getByRole("button", { name: filter, exact: true }).click();
+    await expect(tiles).toHaveCount(regionHealth.length);
+    for (const [index, { name, status }] of regionHealth.entries()) {
+      await expect(tiles.nth(index)).toHaveAccessibleName(name);
+      await expect(tiles.nth(index).locator(".status-badge")).toHaveText(status);
+    }
+  }
+});
+
 test("@count-regression Degraded rows and visible count agree", async ({ page }) => {
   await page.getByRole("button", { name: "Degraded", exact: true }).click();
   await expect(page.getByTestId("event-row")).toHaveCount(3);
@@ -29,6 +71,10 @@ test("keyboard users can skip navigation and change status", async ({ page }) =>
   await expect(page.getByRole("link", { name: "Skip to event overview" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
+  for (const { name } of regionHealth) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("group", { name, exact: true })).toBeFocused();
+  }
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "All", exact: true })).toBeFocused();
   await page.keyboard.press("Tab");
